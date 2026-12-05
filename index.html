@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f3"><meta name="description" content="Explore Fernwell Family Clinic’s services and plan your visit with our online appointment scheduler.">
+  <title>Fernwell Family Clinic | Appointments &amp; care</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/consultation.webp" as="image">
+  <link rel="stylesheet" href="./style.css"><script src="./clinic-config.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 10h18m-13 4h2m3 0h2m-7 3h2"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v6l4 2"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 3H3v5a5 5 0 0 0 10 0V3h-2M8 13v2a5 5 0 0 0 10 0v-2"/><circle cx="18" cy="10" r="2.6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.8c-2.9-2.8-6.4-1.3-8.8 1.3-2.4-2.6-5.9-4.1-8.8-1.3-4.3 4.4 1.2 10.2 8.8 16.1 7.6-5.9 13.1-11.7 8.8-16.1Z"/><path d="M3.5 12h4l1.8-3.1 3.2 6 1.9-3h4.2"/></symbol>
+    <symbol id="i-follow" viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6zM14 4v5h5M9 12h7m-7 4h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.7 4.7L19 7"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="container topbar">
+    <a class="brand" href="#top" aria-label="Fernwell Family Clinic home"><img src="./assets/mark.svg" alt="" width="44" height="44"><span>Fernwell<small>FAMILY CLINIC</small></span></a>
+    <nav id="menu" aria-label="Main navigation"><a href="#services">Our services</a><a href="#appointments">Appointments</a><a href="#visit">Your visit</a></nav>
+    <a class="button header-book" href="#appointments"><svg class="icon"><use href="#i-calendar"/></svg>Book a visit</a>
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open navigation"><span></span><span></span></button>
+  </div></header>
+  <main id="main">
+    <section class="hero"><div class="container hero-grid">
+      <div class="hero-copy"><p class="eyebrow"><span></span>Primary &amp; family care</p><h1>Good care<br>starts with <em>you.</em></h1>
+      <p class="lede">From your first consultation to your next check-up, find the right appointment with Fernwell Family Clinic.</p>
+      <div class="hero-actions"><a class="button" href="#appointments"><svg class="icon"><use href="#i-calendar"/></svg>Book an appointment</a><a class="underline" href="#services">Explore services</a></div></div>
+      <div class="portrait"><img class="consultation" src="./assets/consultation.webp" alt="A family physician listening to her patient during a consultation" fetchpriority="high" width="1200" height="980"><div class="hours"><span class="hours-icon"><svg class="icon"><use href="#i-time"/></svg></span><div><strong>Clinic hours</strong><span>Mon–Sat · 9am–5pm PKT</span></div></div></div>
+    </div></section>
+    <section class="container services section" id="services"><div class="section-head"><div><p class="eyebrow"><span></span>Our services</p><h2>How can we help?</h2></div><p>Choose the type of care you need<br class="wide-only"> to start planning your visit.</p></div>
+      <div class="cards">
+        <article><span class="service-icon"><svg class="icon"><use href="#i-steth"/></svg></span><small>30 minutes</small><h3>General consultation</h3><p>Talk through a new concern or an everyday health question with a family physician.</p><a href="#appointments" data-service="general" class="underline">Book a consultation</a></article>
+        <article><span class="service-icon"><svg class="icon"><use href="#i-heart"/></svg></span><small>60 minutes</small><h3>Preventive check-up</h3><p>Set aside time for a health review and a conversation about ongoing care.</p><a href="#appointments" data-service="checkup" class="underline">Book a check-up</a></article>
+        <article><span class="service-icon"><svg class="icon"><use href="#i-follow"/></svg></span><small>30 minutes</small><h3>Follow-up visit</h3><p>Return to discuss your progress, review results, or revisit your care plan.</p><a href="#appointments" data-service="followup" class="underline">Book a follow-up</a></article>
+      </div>
+    </section>
+    <section class="booking-section section" id="appointments"><div class="container"><div class="section-head"><div><p class="eyebrow"><span></span>Appointments</p><h2>Plan your visit.</h2></div><div class="switcher" aria-label="Appointment views"><button id="book-view" type="button" aria-pressed="true">Book a visit</button><button id="manage-view" type="button" aria-pressed="false">My appointments</button></div></div>
+      <div id="demo-booking"><p class="demo-note">Demo scheduler · Appointments are saved only in this browser.</p>
+        <div class="planner"><div class="choose-day"><label for="service" class="field-label">Appointment type</label><select id="service"><option value="general">General consultation · 30 min</option><option value="checkup">Preventive check-up · 60 min</option><option value="followup">Follow-up visit · 30 min</option></select>
+          <div class="month-line"><h3 id="month"></h3><div><button id="prev-month" type="button" aria-label="Previous month">‹</button><button id="next-month" type="button" aria-label="Next month">›</button></div></div>
+          <div class="weekdays" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="days" id="days" role="group" aria-label="Appointment dates"></div>
+        </div><div class="choose-time"><p class="field-label">Appointment times</p><h3 id="chosen-date"></h3><p class="zone">Pakistan Standard Time (UTC+5)</p><div id="slots"></div><div class="selection" id="selection" role="status"></div><div class="actions"><button class="button" id="review" type="button" disabled>Review appointment</button><button class="underline" id="abandon-edit" type="button" hidden>Cancel edit</button></div></div></div>
+      </div>
+      <div class="live-booking" id="live-booking" hidden><h3>Book with Fernwell</h3><p>Choose a visit and see current availability in the clinic’s booking portal.</p><a class="button" id="live-link">Open booking portal</a></div>
+      <div class="managed" id="managed" hidden><h3>My appointments</h3><p class="zone">Demo appointments saved in this browser.</p><div id="saved-list"></div></div>
+      <noscript><p>Enable JavaScript to use the appointment scheduler.</p></noscript>
+    </div></section>
+    <section class="container section visit" id="visit"><div><p class="eyebrow"><span></span>Your visit</p><h2>Before you arrive.</h2></div>
+      <div class="faq"><details open><summary>What should I bring?</summary><p>Bring a list of your current medicines and any recent reports you would like to discuss.</p></details><details><summary>How long is an appointment?</summary><p>General consultations and follow-ups are 30 minutes. Preventive check-ups are 60 minutes.</p></details><details><summary>Can I change my appointment?</summary><p id="change-help">Open My appointments in the scheduler to reschedule or cancel a demo visit saved in this browser.</p></details></div>
+    </section>
+  </main>
+  <footer><div class="container"><a class="brand" href="#top"><img src="./assets/mark.svg" alt="" width="38" height="38"><span>Fernwell<small>FAMILY CLINIC</small></span></a><p>Fictional clinic concept</p><a class="underline" href="#appointments">Appointments</a></div></footer>
+  <dialog id="confirm" aria-labelledby="dialog-title"><button type="button" class="dismiss" aria-label="Close dialog">×</button><div id="dialog-body"></div></dialog>
+</body></html>
